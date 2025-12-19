@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Web Penghasil Saldo Asli</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: Arial, sans-serif; background:#f2f2f2; margin:0; }
+    .box { max-width:500px; margin:40px auto; background:#fff; padding:20px; border-radius:12px; box-shadow:0 5px 15px rgba(0,0,0,.1); }
+    h1 { text-align:center; }
+    .saldo { text-align:center; font-size:22px; margin:15px 0; }
+    button { width:100%; padding:12px; margin-top:10px; border:none; border-radius:8px; background:#2196F3; color:#fff; font-size:16px; cursor:pointer; }
+    button:hover { background:#1976D2; }
+    .iklan { margin:15px 0; padding:15px; background:#eee; text-align:center; border-radius:8px; }
+    input { width:100%; padding:10px; margin-top:8px; border-radius:6px; border:1px solid #ccc; }
+    .note { font-size:12px; color:#555; text-align:center; margin-top:10px; }
+  </style>
+</head>
+<body><div class="box">
+  <h1>Penghasil Saldo ASLI</h1>  <div class="saldo">Poin: <span id="poin">0</span></div>  <!-- IKLAN ASLI TARUH DI SINI -->  <div class="iklan">
+    <b>IKLAN</b><br>
+    <small>(Pasang Adsterra / AdSense di sini)</small>
+  </div><button onclick="tambahPoin()">Saya Sudah Nonton Iklan</button>
+
+  <hr>  <h3>Tarik Saldo</h3>
+  <input id="ewallet" placeholder="Dana / OVO / GoPay">
+  <input id="nomor" placeholder="Nomor E-Wallet">
+  <button onclick="tarikSaldo()">Tarik Saldo</button>  <p class="note">100 poin = Rp1.000 | Penarikan manual oleh admin</p>
+</div><script>
+  let poin = localStorage.getItem('poin') || 0;
+  document.getElementById('poin').innerText = poin;
+
+  function tambahPoin() {
+    poin = parseInt(poin) + 10;
+    localStorage.setItem('poin', poin);
+    document.getElementById('poin').innerText = poin;
+    alert('Poin bertambah!');
+  }
+
+  function tarikSaldo() {
+    if (poin < 100) {
+      alert('Poin belum cukup');
+      return;
+    }
+
+    let ew = document.getElementById('ewallet').value;
+    let no = document.getElementById('nomor').value;
+
+    if (!ew || !no) {
+      alert('Lengkapi data');
+      return;
+    }
+
+    let pesan = `WD SALDO%0AWallet: ${ew}%0ANomor: ${no}%0APoin: ${poin}`;
+    window.open(`https://wa.me/628XXXXXXXXX?text=${pesan}`);
+  }
+</script></body>
+</html>
